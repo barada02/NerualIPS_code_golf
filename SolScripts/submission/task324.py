@@ -19,7 +19,7 @@ def p(z):
  for(i,W)in n:t[i]=t.get(i,0)+len(W)
  M=sorted(t.items(),key=lambda x:(-x[1],x[0]))
  if not M:return[list(A)for A in C]
- g=M[0][0];k=M[1][0]if len(M)>1else M[0][0];x={(A,B)for A in range(I)for B in range(J)if C[A][B]==g};y={(A,B)for A in range(I)for B in range(J)if C[A][B]==k};s=[(1,1),(-1,-1),(1,-1),(-1,1)]
+ g=M[0][0];k=M[1][0]if len(M)>1 else M[0][0];x={(A,B)for A in range(I)for B in range(J)if C[A][B]==g};y={(A,B)for A in range(I)for B in range(J)if C[A][B]==k};s=[(1,1),(-1,-1),(1,-1),(-1,1)]
  def t(i,e,di,g):
   C=[];A,B=i,e
   while 0<=A<I and 0<=B<J:C.append((A,B));A+=di;B+=g
@@ -45,7 +45,7 @@ def p(z):
     l,O=next(iter(M))
     for D in(-1,0,1):
      for E in(-1,0,1):
-      if D==0and E==0:continue
+      if D==0 and E==0:continue
       i,G=l+D,O+E
       if 0<=i<I and 0<=G<J:
        c=C[i][G]
@@ -53,12 +53,12 @@ def p(z):
        elif c==k:B+=1
    return A-B
   l=m(A);O=m(B)
-  if l>0and O<0:D,E=A,B
-  elif l<0and O>0:D,E=B,A
-  elif l==0and O!=0:
+  if l>0 and O<0:D,E=A,B
+  elif l<0 and O>0:D,E=B,A
+  elif l==0 and O!=0:
    if O>0:D,E=B,A
    else:D,E=A,B
-  elif O==0and l!=0:
+  elif O==0 and l!=0:
    if l>0:D,E=A,B
    else:D,E=B,A
   else:

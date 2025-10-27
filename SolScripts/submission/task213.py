@@ -1,6 +1,6 @@
 def n(i,r):return len(set([u[r]for u in i]))
 def p(a):
- p=enumerate;o,i=len(a),len(a[0]);s=n(a,0)+n(a,-1)<len(set(a[0]))+len(set(a[-1]));a=[[r if r!=5else 0for r in r]for r in a]
+ p=enumerate;o,i=len(a),len(a[0]);s=n(a,0)+n(a,-1)<len(set(a[0]))+len(set(a[-1]));a=[[r if r!=5 else 0 for r in r]for r in a]
  for(r,i)in p(a):
   for(u,i)in p(i):
    if s:a[r][u]=max([a[0][u],a[-1][u]])
