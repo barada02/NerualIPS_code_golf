@@ -64,6 +64,7 @@ task062,62,task062.py,423,13,423,2077,0.001,108.3,True,True,,0,5,5,0,True,True,T
 task063,63,task063.py,137,1,137,2363,0.001,41.7,True,True,,0,3,0,0,True,False,False,False,3,1,262,266
 task064,64,task064.py,717,25,717,1783,0.001,231.7,True,True,,0,9,10,0,True,True,True,True,4,1,262,267
 task065,65,task065.py,286,9,286,2214,0.001,105.6,True,True,,0,5,3,0,True,False,False,False,3,1,262,266
+task066,66,task066.py,2168,62,2168,332,0.001,631.8,True,True,,6,8,14,1,True,False,True,False,3,1,262,266
 task067,67,task067.py,33,1,33,2467,0.001,16.3,True,True,,1,1,0,0,True,False,False,False,3,1,262,266
 task068,68,task068.py,350,12,350,2150,0.001,115.0,True,True,,0,7,5,0,True,False,False,False,3,1,262,266
 task069,69,task069.py,273,12,273,2227,0.001,104.3,True,True,,0,2,2,0,True,False,False,False,2,1,261,264
@@ -179,6 +180,7 @@ task178,178,task178.py,77,1,77,2423,0.001,30.7,True,True,,1,2,2,0,True,True,Fals
 task179,179,task179.py,21,1,21,2479,0.001,8.1,True,True,,1,0,0,0,False,True,False,False,4,1,262,267
 task180,180,task180.py,91,1,91,2409,0.001,41.1,True,True,,1,2,0,0,True,False,False,True,5,1,262,268
 task181,181,task181.py,99,1,99,2401,0.001,31.9,True,True,,0,1,0,0,True,False,False,True,3,1,262,266
+task182,182,task182.py,1353,38,1353,1147,0.001,367.3,True,True,,0,12,9,1,True,False,False,True,4,1,262,267
 task183,183,task183.py,225,10,225,2275,0.001,66.5,True,True,,0,2,1,0,True,False,False,False,3,1,261,265
 task184,184,task184.py,387,13,387,2113,0.001,129.7,True,True,,0,8,4,0,True,False,False,False,3,1,262,266
 task185,185,task185.py,929,15,929,1571,0.001,435.9,True,True,,0,9,15,0,True,True,False,False,4,1,262,267
@@ -366,6 +368,7 @@ task366,366,task366.py,651,1,651,1849,0.001,208.1,True,True,,1,14,1,0,True,True,
 task367,367,task367.py,1098,15,1098,1402,0.001,346.8,True,True,,6,12,5,0,True,False,False,False,3,1,262,266
 task368,368,task368.py,366,15,366,2134,0.001,92.6,True,True,,0,6,2,0,True,False,False,False,2,1,262,265
 task369,369,task369.py,338,11,338,2162,0.001,100.8,True,True,,0,3,1,0,True,False,False,False,3,1,261,265
+task370,370,task370.py,1929,39,1929,571,0.001,474.9,True,True,,1,13,25,0,True,True,False,False,3,1,262,266
 task371,371,task371.py,159,4,159,2341,0.001,42.9,True,True,,0,3,1,0,True,True,False,False,2,2,262,266
 task372,372,task372.py,67,1,67,2433,0.001,31.7,True,True,,1,2,0,0,True,False,False,True,3,1,262,266
 task373,373,task373.py,73,1,73,2427,0.001,36.3,True,True,,1,2,0,0,True,False,False,True,2,1,72,75
@@ -378,6 +381,7 @@ task379,379,task379.py,575,16,575,1925,0.001,170.5,True,True,,1,14,10,0,True,Tru
 task380,380,task380.py,27,1,27,2473,0.001,10.7,True,True,,1,0,0,0,False,True,False,False,4,1,262,267
 task381,381,task381.py,208,10,208,2292,0.001,54.8,True,True,,0,3,2,0,True,False,False,False,3,1,261,265
 task382,382,task382.py,305,16,305,2195,0.001,80.5,True,True,,0,3,5,0,True,True,True,False,3,1,262,266
+task383,383,task383.py,1498,36,1498,1002,0.001,509.8,True,True,,6,29,21,1,True,False,False,False,3,1,262,266
 task384,384,task384.py,224,1,224,2276,0.001,76.4,True,True,,0,7,1,0,True,True,False,False,3,1,262,266
 task385,385,task385.py,107,5,107,2393,0.001,31.7,True,True,,0,2,1,0,True,False,False,False,2,1,262,265
 task386,386,task386.py,141,7,141,2359,0.001,52.1,True,True,,0,3,1,0,True,False,False,True,5,1,262,268
