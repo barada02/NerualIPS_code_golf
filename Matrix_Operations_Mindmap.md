@@ -1,3 +1,8 @@
+---
+markmap:
+  initialExpandLevel: 2
+---
+
 # ARC Matrix Operations Mindmap
 
 ## 🧰 Standard Libraries
