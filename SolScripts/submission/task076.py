@@ -9,7 +9,7 @@ def p(q):
    for e in range(9):
     if(e:=(s+e//3-1,k+e%3-1))in d:d.remove(e);g+=[e]
   t,p=f;e={(d-t,n-p,e)for d,n,e in l}
-  if any(e%2for*q,e in l):o=e
+  if any(e%2 for*q,e in l):o=e
   else:j+=[(f,e)]
  l=[s for s in o if s[2]%2];r=o-{*l}
  o=(1,-1)

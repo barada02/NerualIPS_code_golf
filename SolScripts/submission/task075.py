@@ -5,5 +5,5 @@ def p(p):
    if p[i][m]==1:
     for q in l(-1,2):
      for g in l(-1,2):
-      if 0<=i+q<9and 4<=m+g<13:a[i+q][m+g]=t[q+1][g+1]
+      if 0<=i+q<9 and 4<=m+g<13:a[i+q][m+g]=t[q+1][g+1]
  return a

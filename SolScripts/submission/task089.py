@@ -17,8 +17,8 @@ def p(p,f=range):
    if n==2:c.append((r,h))
    elif n==3:p.append((r,h))
   else:
-   if 2in d:g.append(a)
-   if 3in d:e.append(a)
+   if 2 in d:g.append(a)
+   if 3 in d:e.append(a)
  def a(u,z,a,t=0):
   n=next(((h,n)for(h,n,a)in u if a==z),None)
   if not n:return

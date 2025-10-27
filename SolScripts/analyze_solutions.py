@@ -1,9 +1,10 @@
 """
-Solution Analysis Script for NeurIPS 2025 Google Code Golf Championship
-Analyzes all solution files in submission folder and generates CSV report with scoring.
+File Analysis Script for NeurIPS 2025 Google Code Golf Championship
+Analyzes all solution files for size, complexity, patterns, and potential scores.
+NO VALIDATION - Fast analysis only. Use verify_solutions.py for testing correctness.
 
 Usage: python analyze_solutions.py
-Output: Creates analysis_report.csv with detailed scoring and validation results
+Output: Creates file_analysis_report.csv with detailed file metrics and statistics
 """
 
 import os
@@ -33,75 +34,73 @@ def calculate_score(file_size, is_correct):
     return max(1, 2500 - file_size)
 
 
-def validate_solution(task_file, task_data):
-    """Validate a solution file against task data."""
+def analyze_file_info(task_file):
+    """Analyze file information without running the code."""
     if not os.path.exists(task_file):
-        return False, "File not found"
+        return None
     
-    if not task_data:
-        return False, "No task data available"
+    info = {}
     
     try:
-        # Import the solution module
-        spec = importlib.util.spec_from_file_location("solution", task_file)
-        if spec is None:
-            return False, "Unable to import solution file"
+        # Basic file info
+        with open(task_file, 'r', encoding='utf-8') as f:
+            content = f.read()
         
-        module = importlib.util.module_from_spec(spec)
-        spec.loader.exec_module(module)
+        info['file_size'] = len(content)
+        info['line_count'] = len(content.split('\n'))
+        info['char_count'] = len(content)
+        info['has_function_p'] = 'def p(' in content or 'p=' in content
         
-        if not hasattr(module, "p"):
-            return False, "Function p() not found in solution"
+        # Count different constructs
+        info['lambda_count'] = content.count('lambda')
+        info['for_count'] = content.count('for ')
+        info['if_count'] = content.count('if ')
+        info['import_count'] = content.count('import')
         
-        program = getattr(module, "p")
-        if not callable(program):
-            return False, "Function p() is not callable"
+        # Check for common patterns
+        info['uses_comprehension'] = '[' in content and 'for' in content
+        info['uses_zip'] = 'zip(' in content
+        info['uses_map'] = 'map(' in content
+        info['uses_range'] = 'range(' in content
         
-        # Test on all examples
-        all_examples = task_data.get("train", []) + task_data.get("test", []) + task_data.get("arc-gen", [])
+        # Syntax check (basic)
+        try:
+            compile(content, task_file, 'exec')
+            info['syntax_valid'] = True
+            info['syntax_error'] = None
+        except SyntaxError as e:
+            info['syntax_valid'] = False
+            info['syntax_error'] = f"Line {e.lineno}: {e.msg}"
         
-        for example in all_examples:
-            example_copy = copy.deepcopy(example)
-            try:
-                result = program(example_copy["input"])
-                
-                # Convert result to proper format
-                result = json.dumps(result)
-                result = result.replace("true", "1").replace("false", "0")
-                
-                # Check for unsafe characters
-                unsafe_chars = re.compile(r"[^0-9,\[\]\s\.]")
-                if unsafe_chars.search(result):
-                    return False, f"Invalid output format: {result[:100]}"
-                
-                result = json.loads(result)
-                
-                # Compare arrays without numpy for compatibility
-                def arrays_equal(a1, a2):
-                    if len(a1) != len(a2):
-                        return False
-                    for i in range(len(a1)):
-                        if len(a1[i]) != len(a2[i]):
-                            return False
-                        for j in range(len(a1[i])):
-                            if a1[i][j] != a2[i][j]:
-                                return False
-                    return True
-                
-                if not arrays_equal(result, example_copy["output"]):
-                    return False, "Output mismatch on test case"
-                    
-            except Exception as e:
-                return False, f"Runtime error: {str(e)[:100]}"
-        
-        return True, "All tests passed"
+        return info
         
     except Exception as e:
-        return False, f"Import/execution error: {str(e)[:100]}"
+        return {'error': f"File analysis error: {str(e)[:100]}"}
+
+
+def get_code_complexity_score(content):
+    """Calculate a simple complexity score for the code."""
+    score = 0
+    
+    # Penalty for length
+    score += len(content) * 0.1
+    
+    # Penalty for nested structures
+    score += content.count('[') * 2
+    score += content.count('(') * 1
+    score += content.count('for') * 3
+    score += content.count('if') * 2
+    score += content.count('lambda') * 5
+    
+    # Bonus for concise constructs
+    score -= content.count('zip') * 2
+    score -= content.count('map') * 2
+    
+    return round(score, 2)
 
 
 def analyze_solutions(submission_dir="submission", data_dir="../Data"):
-    """Analyze all solution files and generate report."""
+    """Analyze all solution files and generate detailed report without validation."""
     if not os.path.exists(submission_dir):
         print(f"Error: Submission directory '{submission_dir}' not found")
         return
@@ -112,65 +111,120 @@ def analyze_solutions(submission_dir="submission", data_dir="../Data"):
     solution_files = [f for f in os.listdir(submission_dir) if f.endswith('.py')]
     
     print(f"Found {len(solution_files)} solution files to analyze...")
+    print("Analyzing file properties (no validation - use verify_solutions.py for that)...")
     
     for filename in sorted(solution_files):
-        print(f"Analyzing {filename}...")
+        if len(results) % 50 == 0:  # Progress indicator
+            print(f"  Progress: {len(results)}/{len(solution_files)} files analyzed...")
         
-        # Extract task number from filename (assuming format like task001.py)
+        # Extract task number from filename
         task_match = re.search(r'task(\d+)\.py', filename)
         if not task_match:
-            print(f"  Warning: Could not extract task number from {filename}")
             continue
             
         task_num = int(task_match.group(1))
         task_file = os.path.join(submission_dir, filename)
         
-        # Get file size
-        file_size = os.path.getsize(task_file)
+        # Analyze file without running it
+        file_info = analyze_file_info(task_file)
+        if file_info is None or 'error' in file_info:
+            continue
         
-        # Load task data
+        # Read file content for analysis
+        with open(task_file, 'r', encoding='utf-8') as f:
+            content = f.read()
+        
+        # Calculate potential scores (assuming correct solutions)
+        best_case_score = calculate_score(file_info['file_size'], True)
+        worst_case_score = calculate_score(file_info['file_size'], False)
+        
+        # Get complexity score
+        complexity = get_code_complexity_score(content)
+        
+        # Count task data examples (if available)
         task_data = load_task_data(task_num, data_dir)
+        example_counts = {
+            'train_examples': len(task_data.get('train', [])) if task_data else 0,
+            'test_examples': len(task_data.get('test', [])) if task_data else 0,
+            'arc_gen_examples': len(task_data.get('arc-gen', [])) if task_data else 0
+        }
         
-        # Validate solution
-        is_correct, validation_msg = validate_solution(task_file, task_data)
-        
-        # Calculate score
-        score = calculate_score(file_size, is_correct)
-        
-        # Store results
+        # Store comprehensive results
         results.append({
             'task_name': f"task{task_num:03d}",
+            'task_number': task_num,
             'filename': filename,
-            'file_size': file_size,
-            'score': score,
-            'validation_status': 'PASS' if is_correct else 'FAIL',
-            'validation_message': validation_msg
+            'file_size_bytes': file_info['file_size'],
+            'line_count': file_info['line_count'],
+            'char_count': file_info['char_count'],
+            'best_case_score': best_case_score,
+            'worst_case_score': worst_case_score,
+            'complexity_score': complexity,
+            'has_function_p': file_info['has_function_p'],
+            'syntax_valid': file_info['syntax_valid'],
+            'syntax_error': file_info.get('syntax_error', ''),
+            'lambda_count': file_info['lambda_count'],
+            'for_loop_count': file_info['for_count'],
+            'if_statement_count': file_info['if_count'],
+            'import_count': file_info['import_count'],
+            'uses_comprehension': file_info['uses_comprehension'],
+            'uses_zip': file_info['uses_zip'],
+            'uses_map': file_info['uses_map'],
+            'uses_range': file_info['uses_range'],
+            'train_examples': example_counts['train_examples'],
+            'test_examples': example_counts['test_examples'],
+            'arc_gen_examples': example_counts['arc_gen_examples'],
+            'total_examples': sum(example_counts.values())
         })
-        
-        print(f"  Size: {file_size} bytes, Score: {score}, Status: {'PASS' if is_correct else 'FAIL'}")
     
     # Write results to CSV
-    output_file = "analysis_report.csv"
+    output_file = "file_analysis_report.csv"
     with open(output_file, 'w', newline='', encoding='utf-8') as csvfile:
-        fieldnames = ['task_name', 'filename', 'file_size', 'score', 'validation_status', 'validation_message']
+        fieldnames = [
+            'task_name', 'task_number', 'filename', 'file_size_bytes', 'line_count', 'char_count',
+            'best_case_score', 'worst_case_score', 'complexity_score', 'has_function_p', 'syntax_valid', 'syntax_error',
+            'lambda_count', 'for_loop_count', 'if_statement_count', 'import_count',
+            'uses_comprehension', 'uses_zip', 'uses_map', 'uses_range',
+            'train_examples', 'test_examples', 'arc_gen_examples', 'total_examples'
+        ]
         writer = csv.DictWriter(csvfile, fieldnames=fieldnames)
         
         writer.writeheader()
         for result in results:
             writer.writerow(result)
     
-    # Print summary
+    # Calculate and print summary statistics
     total_files = len(results)
-    passed_files = sum(1 for r in results if r['validation_status'] == 'PASS')
-    total_score = sum(r['score'] for r in results)
+    syntax_valid_files = sum(1 for r in results if r['syntax_valid'])
+    total_file_size = sum(r['file_size_bytes'] for r in results)
+    avg_file_size = total_file_size / total_files if total_files > 0 else 0
+    best_case_total_score = sum(r['best_case_score'] for r in results)
     
-    print(f"\n=== ANALYSIS SUMMARY ===")
+    # Find extremes
+    if results:
+        smallest_file = min(results, key=lambda x: x['file_size_bytes'])
+        largest_file = max(results, key=lambda x: x['file_size_bytes'])
+        highest_score = max(results, key=lambda x: x['best_case_score'])
+        most_complex = max(results, key=lambda x: x['complexity_score'])
+    
+    print(f"\n=== FILE ANALYSIS SUMMARY ===")
     print(f"Total files analyzed: {total_files}")
-    print(f"Passed validation: {passed_files}")
-    print(f"Failed validation: {total_files - passed_files}")
-    print(f"Total score: {total_score:.3f}")
-    print(f"Average score per task: {total_score/total_files:.3f}" if total_files > 0 else "No files analyzed")
-    print(f"Results saved to: {output_file}")
+    print(f"Syntax valid files: {syntax_valid_files}")
+    print(f"Syntax errors: {total_files - syntax_valid_files}")
+    print(f"Total file size: {total_file_size:,} bytes")
+    print(f"Average file size: {avg_file_size:.1f} bytes")
+    print(f"Best case total score: {best_case_total_score:.1f}")
+    
+    if results:
+        print(f"\n=== EXTREMES ===")
+        print(f"Smallest file: {smallest_file['filename']} ({smallest_file['file_size_bytes']} bytes)")
+        print(f"Largest file: {largest_file['filename']} ({largest_file['file_size_bytes']} bytes)")
+        print(f"Highest potential score: {highest_score['filename']} ({highest_score['best_case_score']:.1f} points)")
+        print(f"Most complex: {most_complex['filename']} (complexity: {most_complex['complexity_score']:.1f})")
+    
+    print(f"\n📊 Results saved to: {output_file}")
+    print(f"🔍 Use 'python verify_solutions.py' for validation testing")
+    print(f"📈 Use Excel/LibreOffice to analyze the CSV data in detail")
 
 
 if __name__ == "__main__":

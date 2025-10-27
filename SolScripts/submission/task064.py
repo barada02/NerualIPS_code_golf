@@ -18,8 +18,8 @@ def p(n):
    if n[t].count(0)>0:
     j=0
     for s in i(m):
-     if n[t][s]==x[0][1]and n[t].count(0)>0and n[t].index(0)>s:j=1
+     if n[t][s]==x[0][1]and n[t].count(0)>0 and n[t].index(0)>s:j=1
      if j:
       if n[t][s]==x[2][1]:n[t][s]=x[0][1]
       elif n[t][s]==0:j=0
- n=[[x[1][1]if t==0else t for t in t]for t in n];return n
+ n=[[x[1][1]if t==0 else t for t in t]for t in n];return n

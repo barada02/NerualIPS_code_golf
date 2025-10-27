@@ -7,7 +7,7 @@ def p(l):
   for e in o(z):
    if l[e].count(2)==n and sum(l[e])==2*n:
     for t in range(max(e,z-e)):
-     if 0<=e+t<z and sum(l[e+t])>0and 2not in l[e+t]:
+     if 0<=e+t<z and sum(l[e+t])>0 and 2 not in l[e+t]:
       if 0<=e-t+1<z and 0<=e+t<z:l[e-t+1]=l[e+t][:]
      elif 0<=e-t-1<z and 0<=e+t<z:l[e+t]=l[e-t-1][:]
- l=[[3if e==0else e for e in e]for e in l];return l
+ l=[[3 if e==0 else e for e in e]for e in l];return l

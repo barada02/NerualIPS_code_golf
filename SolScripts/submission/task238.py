@@ -32,7 +32,7 @@ def p(g):
  def a(r):
   if not r:return set()
   u=next(iter(r))
-  if isinstance(u,tuple)and len(u)==2and isinstance(u[1],tuple):return{(r,u)for(d,(r,u))in r}
+  if isinstance(u,tuple)and len(u)==2 and isinstance(u[1],tuple):return{(r,u)for(d,(r,u))in r}
   return set(r)
  def c(r):
   r=a(r)
@@ -45,7 +45,7 @@ def p(g):
   d,a=i
   if not r:return r
   u=next(iter(r))
-  if isinstance(u,tuple)and len(u)==2and isinstance(u[1],tuple):return{(r,(u+d,c+a))for(r,(u,c))in r}
+  if isinstance(u,tuple)and len(u)==2 and isinstance(u[1],tuple):return{(r,(u+d,c+a))for(r,(u,c))in r}
  def p(e,d):
   r,u=e;d,a=d;c,x=min(r,d),min(u,a);f,T=max(r,d),max(u,a)
   if r==d:return{(r,u)for u in range(x,T+1)}

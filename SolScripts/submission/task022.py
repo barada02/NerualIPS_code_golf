@@ -7,5 +7,5 @@ def p(g):
    if g[p][r]==5:
     for o in n(-1,2):
      for a in n(-1,2):
-      if p+o>=0and r+a>=0and g[p+o][r+a]!=0:e[1+o][1+a]=g[p+o][r+a]
+      if p+o>=0 and r+a>=0 and g[p+o][r+a]!=0:e[1+o][1+a]=g[p+o][r+a]
  return e

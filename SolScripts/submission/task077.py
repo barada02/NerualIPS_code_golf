@@ -7,7 +7,7 @@ def p(g,i=range):
  h,e=len(f),len(f[0]);a=[[False]*e for s in i(h)];p=[]
  for r in i(h):
   for s in i(e):
-   if f[r][s]!=2or a[r][s]:continue
+   if f[r][s]!=2 or a[r][s]:continue
    d=[(r,s)];a[r][s]=True;k=[]
    while d:
     o,b=d.pop();k.append((o,b))

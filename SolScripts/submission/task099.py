@@ -2,7 +2,7 @@ def p(r,p=range):
  from collections import deque,Counter as N;k,f=len(r),len(r[0]);l=N(n for e in r for n in e).most_common(1)[0][0];m=[e[:]for e in r];t=[[0]*f for e in p(k)]
  for n in p(k):
   for n in p(f):
-   if r[n][n]==1and not t[n][n]:
+   if r[n][n]==1 and not t[n][n]:
     o=deque([(n,n)]);t[n][n]=1;e=[]
     while o:
      b,n=o.popleft();e.append((b,n))

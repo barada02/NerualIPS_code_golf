@@ -27,8 +27,8 @@ def p(g):
  def u(g):return a(f(a(g)))
  def g(g):n=[a(g),f(g),u(g),j(g)];return z(n,key=lambda j:sorted(i(j)))
  def r(y,p):return z(abs(a-f)+abs(n-y)for(a,n)in y for(f,y)in p)
- def b(a):a=q(n[a]);y=d((d(a for(n,a)in a)-z(a for(n,a)in a)+1for a in a),default=0);f=[r(a[n],a[f])for n in m(len(a))for f in m(n+1,len(a))];p=z(f)-1if f else-2;return-(2*y+p)
- p=sorted(n,key=b);i={a:i(g(n[a]))for a in p};x=len(p);r=x if any(len(n[a])==1for a in p)else x+1;h=2*r-1;f=[[e]*h for a in m(h)];p=[(n,(f+a,y+a))for(a,n)in enumerate(p)for(f,y)in i[n]]
+ def b(a):a=q(n[a]);y=d((d(a for(n,a)in a)-z(a for(n,a)in a)+1 for a in a),default=0);f=[r(a[n],a[f])for n in m(len(a))for f in m(n+1,len(a))];p=z(f)-1 if f else-2;return-(2*y+p)
+ p=sorted(n,key=b);i={a:i(g(n[a]))for a in p};x=len(p);r=x if any(len(n[a])==1 for a in p)else x+1;h=2*r-1;f=[[e]*h for a in m(h)];p=[(n,(f+a,y+a))for(a,n)in enumerate(p)for(f,y)in i[n]]
  def y(y):return[list(a)for a in zip(*y[::-1])]
  def e(y):
   for(f,(a,n))in p:

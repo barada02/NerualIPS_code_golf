@@ -1,1 +1,1 @@
-p=lambda j:[[x*y*2for x,y in zip(r,r[4:])]for r in j[:3]]
+p=lambda j:[[x*y*2 for x,y in zip(r,r[4:])]for r in j[:3]]
