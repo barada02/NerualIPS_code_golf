@@ -12,8 +12,8 @@ def p(e,c=range):
  u,i=[],[]
  for t in y:
   p=[s for(t,s)in t]
-  if p:z,p,y,a=min(s[0]for s in p),max(s[0]for s in p),min(s[1]for s in p),max(s[1]for s in p);n,p=p-z+1,a-y+1;o=[[e[z+s][y+t]if 0<=z+s<d and 0<=y+t<m else 0for t in c(p)]for s in c(n)];l=[[o[s][t]for t in c(1,p-1)]for s in c(1,n-1)]if n>2and p>2else[];z=set(sum(l,[]));3in z and u.append(t);len(t)==n+p-1and i.append(t)
- b=[[6if s==3else s for s in s]for s in e]
+  if p:z,p,y,a=min(s[0]for s in p),max(s[0]for s in p),min(s[1]for s in p),max(s[1]for s in p);n,p=p-z+1,a-y+1;o=[[e[z+s][y+t]if 0<=z+s<d and 0<=y+t<m else 0 for t in c(p)]for s in c(n)];l=[[o[s][t]for t in c(1,p-1)]for s in c(1,n-1)]if n>2 and p>2 else[];z=set(sum(l,[]));3 in z and u.append(t);len(t)==n+p-1 and i.append(t)
+ b=[[6 if s==3 else s for s in s]for s in e]
  for t in u:
   for(p,(t,s))in t:0<=t<d and 0<=s<m and b.__setitem__(t,b[t][:s]+[2]+b[t][s+1:])
  for t in i:

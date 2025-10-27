@@ -12,5 +12,5 @@ def p(p):
       for s in l(20):
        if 0<=o+e*s<d and 0<=r+m*s<d:
         a=p[o+e*s][r+m*s]
-        if a==5and p[o+e][r+m]==0:p[o+e][r+m]=5;p[o+e*s][r+m*s]=0
+        if a==5 and p[o+e][r+m]==0:p[o+e][r+m]=5;p[o+e*s][r+m*s]=0
  return p

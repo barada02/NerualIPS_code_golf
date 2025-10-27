@@ -1,5 +1,5 @@
 def p(n):
- r=range;i,E=len(n),len(n[0]);B=[B for B in r(i)if all(n[B][r]==0for r in r(E))];C=[B for B in r(E)if all(n[r][B]==0for r in r(i))];B=[-1]+B+[i];C=[-1]+C+[E];G=[]
+ r=range;i,E=len(n),len(n[0]);B=[B for B in r(i)if all(n[B][r]==0 for r in r(E))];C=[B for B in r(E)if all(n[r][B]==0 for r in r(i))];B=[-1]+B+[i];C=[-1]+C+[E];G=[]
  for t in r(len(B)-1):
   F=[]
   for I in r(len(C)-1):

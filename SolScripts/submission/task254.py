@@ -1,5 +1,5 @@
 def p(b,p=range):
- a,r=len(b),len(b[0]);m=[0for p in p(r)]
+ a,r=len(b),len(b[0]);m=[0 for p in p(r)]
  for n in p(r):
   for r in p(a):
    if b[r][n]>0:m[n]+=1

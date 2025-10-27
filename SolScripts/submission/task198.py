@@ -15,5 +15,5 @@ def p(r):
     if r[u][s]==4:
      for d,e in[[0,1],[0,-1],[1,0],[-1,0]]:
       if 0<=u+d<n and 0<=s+e<n and r[u+d][s+e]==0:r[u+d][s+e]=4
- r=[[3if s==0else s for s in u]for u in r]
+ r=[[3 if s==0 else s for s in u]for u in r]
  return r

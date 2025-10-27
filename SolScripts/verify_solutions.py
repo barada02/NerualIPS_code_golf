@@ -20,9 +20,49 @@ import importlib.util
 import sys
 import traceback
 import re
+import signal
+import time
+
+
+def timeout_handler(signum, frame):
+    raise TimeoutError("Solution execution timed out")
+
+
+def run_with_timeout(func, args, timeout_seconds=5):
+    """Run a function with a timeout."""
+    if sys.platform == "win32":
+        # Windows doesn't support signal.alarm, use a simple time check
+        start_time = time.time()
+        try:
+            result = func(*args)
+            if time.time() - start_time > timeout_seconds:
+                raise TimeoutError("Solution execution timed out")
+            return result
+        except Exception as e:
+            if time.time() - start_time > timeout_seconds:
+                raise TimeoutError("Solution execution timed out")
+            raise e
+    else:
+        # Unix systems can use signal.alarm
+        signal.signal(signal.SIGALRM, timeout_handler)
+        signal.alarm(timeout_seconds)
+        try:
+            result = func(*args)
+            signal.alarm(0)  # Cancel the alarm
+            return result
+        except Exception as e:
+            signal.alarm(0)  # Cancel the alarm
+            raise e
 
 
 def load_task_data(task_num, data_dir="../Data"):
+    """Load task data from JSON file."""
+    try:
+        task_file = os.path.join(data_dir, f"task{task_num:03d}.json")
+        with open(task_file, 'r') as f:
+            return json.load(f)
+    except FileNotFoundError:
+        return None
     """Load task data from JSON file."""
     try:
         task_file = os.path.join(data_dir, f"task{task_num:03d}.json")
@@ -59,6 +99,14 @@ def verify_solution(task_file, task_data, verbose=True):
             spec.loader.exec_module(module)
         except SyntaxError as e:
             error_msg = f"Syntax error at line {e.lineno}: {e.msg}"
+            if e.text:
+                error_msg += f"\n   Code: {e.text.strip()}"
+            if verbose:
+                print(f"❌ {error_msg}")
+                print(f"   File: {e.filename}")
+            return False, error_msg
+        except Exception as e:
+            error_msg = f"Import error: {str(e)}"
             if verbose:
                 print(f"❌ {error_msg}")
             return False, error_msg
@@ -88,7 +136,8 @@ def verify_solution(task_file, task_data, verbose=True):
             for i, example in enumerate(examples):
                 example_copy = copy.deepcopy(example)
                 try:
-                    result = program(example_copy["input"])
+                    # Run with timeout to prevent hanging
+                    result = run_with_timeout(program, [example_copy["input"]], timeout_seconds=5)
                     
                     # Convert result to proper format
                     result = json.dumps(result)
@@ -122,6 +171,10 @@ def verify_solution(task_file, task_data, verbose=True):
                             print(f"❌ Output mismatch in {example_set} example {i+1}")
                         return False, f"Output mismatch in {example_set}"
                         
+                except TimeoutError:
+                    if verbose:
+                        print(f"❌ Timeout (>5s) in {example_set} example {i+1}")
+                    return False, f"Timeout in {example_set} - solution takes too long"
                 except Exception as e:
                     if verbose:
                         print(f"❌ Runtime error in {example_set} example {i+1}: {str(e)[:100]}")
@@ -201,7 +254,7 @@ def verify_all_solutions(submission_dir="submission", data_dir="../Data", stop_o
         
         # Load task data and verify
         task_data = load_task_data(task_num, data_dir)
-        is_correct, message = verify_solution(task_file, task_data, verbose=False)
+        is_correct, message = verify_solution(task_file, task_data, verbose=stop_on_error)
         
         if is_correct:
             print("✅ PASS")
@@ -211,10 +264,28 @@ def verify_all_solutions(submission_dir="submission", data_dir="../Data", stop_o
             failed += 1
             
             if stop_on_error:
-                print(f"\n🛑 STOPPING on first error in {filename}")
+                print(f"\n{'='*60}")
+                print(f"🛑 STOPPED on first error in {filename}")
+                print(f"{'='*60}")
                 print(f"📍 Error details: {message}")
                 print(f"📂 File location: {task_file}")
-                print(f"🔧 Fix this file and run again to continue verification")
+                print(f"� Task number: {task_num}")
+                
+                # Show file contents for context
+                print(f"\n📄 File contents:")
+                try:
+                    with open(task_file, 'r', encoding='utf-8') as f:
+                        content = f.read()
+                        lines = content.split('\n')
+                        for i, line in enumerate(lines[:10], 1):  # Show first 10 lines
+                            print(f"   {i:2d}: {line}")
+                        if len(lines) > 10:
+                            print(f"   ... ({len(lines)-10} more lines)")
+                except Exception as e:
+                    print(f"   Could not read file: {e}")
+                
+                print(f"\n�🔧 Fix this file and run again to continue verification")
+                print(f"{'='*60}")
                 return
     
     print("=" * 50)

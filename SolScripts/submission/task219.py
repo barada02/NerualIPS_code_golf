@@ -5,7 +5,7 @@ def p(x):
  def s(y,t):
   for o in(-1,0,1):
    for a in(-1,0,1):
-    if o==0and a==0:continue
+    if o==0 and a==0:continue
     i,m=y+o,t+a
     if 0<=i<l and 0<=m<n:yield(i,m)
  def i(b):
@@ -55,7 +55,7 @@ def p(x):
   if o is not a:e.append((u,tuple(sorted(o))))
   return e
  t=r(t);y=[(0,2),(0,1),(0,0),(0,-1),(0,-2),(-1,0)];b=[]
- for(d,o)in t:t=k(o);x=c(e,t);x=[set(c(x,o)[1])for o in y];d=set(o);p=[(o,len(o&d),min(o for(o,a)in o)if o else u('inf'))for o in x];m=max(p,key=lambda k:(k[1],-k[2]));g=max(o for(a,o)in o);b.append((m[0]if m[1]>0else d,g))
+ for(d,o)in t:t=k(o);x=c(e,t);x=[set(c(x,o)[1])for o in y];d=set(o);p=[(o,len(o&d),min(o for(o,a)in o)if o else u('inf'))for o in x];m=max(p,key=lambda k:(k[1],-k[2]));g=max(o for(a,o)in o);b.append((m[0]if m[1]>0 else d,g))
  i=[o[:]for o in a]
  for(p,j)in b:
   for(y,r)in p:

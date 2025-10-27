@@ -8,7 +8,7 @@ def p(i):
   a,n=h%e,h//e
   if i[n][a]==5:
    u,r=a,n
-   while u<e-1and i[r][u+1]==5:u+=1
-   while r<f-1and i[r+1][u]==5:r+=1
+   while u<e-1 and i[r][u+1]==5:u+=1
+   while r<f-1 and i[r+1][u]==5:r+=1
    t(i,a,n,u,r)
  return i

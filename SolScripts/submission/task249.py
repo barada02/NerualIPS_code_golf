@@ -1,1 +1,1 @@
-p=lambda j:[E*2for E in j]
+p=lambda j:[E*2 for E in j]

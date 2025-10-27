@@ -6,12 +6,12 @@ def p(t,l=range):
    if a!=0:n.append((u,d,a));o.add(a)
  if not n:return t
  g=sorted(o)
- def x(a):return g[0]if len(g)==1or a==g[1]else g[1]
+ def x(a):return g[0]if len(g)==1 or a==g[1]else g[1]
  for(u,d,a)in n:
   r=x(a)
   for y in(-1,0,1):
    for a in(-1,0,1):
-    if y==0and a==0:continue
+    if y==0 and a==0:continue
     t,a=u+y,d+a
     if 0<=t<s and 0<=a<i:e[t][a]=r
  s=min(u for(u,d,d)in n);i=max(u for(u,d,d)in n);x=min(d for(u,d,u)in n);n=max(d for(u,d,u)in n)

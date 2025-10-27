@@ -16,10 +16,10 @@ def p(b):
   l=float('inf')
   for g in range(y1,y2+1):
    a=[b[g][u]for u in range(x1,x2+1)if b[g][u]not in(0,4)]
-   if a:l=min(l,max(sum(1for _ in g)for _,g in f(a)))
+   if a:l=min(l,max(sum(1 for _ in g)for _,g in f(a)))
   for u in range(x1,x2+1):
    a=[b[g][u]for g in range(y1,y2+1)if b[g][u]not in(0,4)]
-   if a:l=min(l,max(sum(1for _ in g)for _,g in f(a)))
+   if a:l=min(l,max(sum(1 for _ in g)for _,g in f(a)))
   return l if l!=float('inf')else 1
  l=a(b,y1,y2,x1,x2)
  M={}

@@ -1,5 +1,5 @@
 def p(n,x=range):
- e=len(n);a=[[0for x in x(e)]for g in x(e)]
+ e=len(n);a=[[0 for x in x(e)]for g in x(e)]
  for g in x(e):
   for l in x(e):
    if n[g][l]==5:

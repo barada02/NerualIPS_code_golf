@@ -5,7 +5,7 @@ def p(g,m=len,s=range):
    if g[n][o]==p:
     t=[]
     for(i,c)in u:
-     if n+i>=0and o+c>=0and n+i<d and o+c<e:t+=[g[n+i][o+c]]
+     if n+i>=0 and o+c>=0 and n+i<d and o+c<e:t+=[g[n+i][o+c]]
     if sum(t)/m(t)<max(t)/2:g[n][o]=0
     else:g[n][o]=max(t)
     try:
@@ -14,5 +14,5 @@ def p(g,m=len,s=range):
   if g[-1][-1]>0:
    if g[-2][-1]==0:g[-1][-1]=0
    if g[-1][-2]==0:g[-1][-1]=0
-  if g[-1][10]>0and g[-2][10]==0:g[-1][10]=0
+  if g[-1][10]>0 and g[-2][10]==0:g[-1][10]=0
  return g

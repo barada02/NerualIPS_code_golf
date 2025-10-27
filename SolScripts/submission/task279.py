@@ -11,7 +11,7 @@ def p(l,t=range):
       q,m=n+c,o+y
       if 0<=q<i and 0<=m<r and not z[q][m]and l[q][m]==e:z[q][m]=1;a.append((q,m))
     g.setdefault(e,[]).append(set(f))
- c=[n for n in g.get(9,[])if not any(n==0 or o==0 or n==i-1or o==r-1for(n,o)in n)];m=set()
+ c=[n for n in g.get(9,[])if not any(n==0 or o==0 or n==i-1 or o==r-1 for(n,o)in n)];m=set()
  for q in c:m|=q
  f=[n[:]for n in l];e=g.get(1,[])
  if e and c:

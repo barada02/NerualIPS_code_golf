@@ -10,7 +10,7 @@ def p(z,r=range):
     y,d=q.popleft()
     for u in(-1,0,1):
      for k in(-1,0,1):
-      if u==0and k==0:continue
+      if u==0 and k==0:continue
       p,k=y+u,d+k
       if 0<=p<s and 0<=k<s and not m[p][k]and n[p][k]==g:m[p][k]=1;q.append((p,k));o.append((p,k))
    e.append((g,o))
@@ -20,7 +20,7 @@ def p(z,r=range):
     for i in r(u,s):
      if n[i][l]==c:n[i][l]=1
  for(g,o)in e:
-  if g!=9or not o:continue
+  if g!=9 or not o:continue
   j=min(n for(n,s)in o);h=max(n for(n,s)in o);l=min(n for(s,n)in o);u=max(n for(s,n)in o);a=(u-l+1)//2
   for d in r(1,a+1):
    m,f,a,t=j-d,h+d,l-d,u+d

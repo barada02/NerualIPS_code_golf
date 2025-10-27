@@ -6,7 +6,7 @@ def p(i):
   for d in n(1,f-1):
    r=[i[e+l][d+a]for l,a in[[0,0],[0,1],[1,0],[1,1]]]
    t=max(r)
-   if sum([1for u in r if u>0])>2:
+   if sum([1 for u in r if u>0])>2:
     m=r.index(0)
     for u in n(1,10):
      if m<2:l=e-u

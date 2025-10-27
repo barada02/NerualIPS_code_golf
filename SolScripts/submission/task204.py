@@ -16,6 +16,6 @@ def p(d):
       if j>m:m=j
    u=a-u+1;l=m-h+1
    if u==l and len(n)==u*l:
-    y=2if u%2==0else 7
+    y=2 if u%2==0 else 7
     for(e,c)in n:d[e][c]=y
  return d

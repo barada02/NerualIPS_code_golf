@@ -4,7 +4,7 @@ def p(p):
  g,t=c(p),c(p[0]);f,o=[],[99,99,0,0];x=[f for f in sum(p,[])if f not in[0,2]][0]
  for u in a(g):
   e=p[u].count(2)
-  if e>1and len(f)<1:f=[u,p[u].index(2),e]
+  if e>1 and len(f)<1:f=[u,p[u].index(2),e]
   e=p[u].count(x)
   if e>0:
    o[0]=min([u,o[0]])

@@ -1,7 +1,7 @@
 def p(o,u=enumerate,x=range):
  f=[f[:]for f in o];n=len(f);m=len(f[0]);z=[c for f in f for(c,g)in u(f)if g==2]
  if not z:return f
- r=min(z);t=max(z);z=[f for(f,c)in u(f)if 2in c];l=min(z);e=max(z);z=[f for(f,c)in u(f)if all(c[f]==2for f in x(r,t+1))];c=bool(z)
+ r=min(z);t=max(z);z=[f for(f,c)in u(f)if 2 in c];l=min(z);e=max(z);z=[f for(f,c)in u(f)if all(c[f]==2 for f in x(r,t+1))];c=bool(z)
  if c:
   l=min(z);e=max(z)
   for g in x(l+1,e):

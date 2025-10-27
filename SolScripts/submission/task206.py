@@ -12,7 +12,7 @@ def p(n,z=range):
    k.append(C)
  r=t;m=t
  for C in k:
-  if any(n[l][t]==5for(l,t)in C):r=C
+  if any(n[l][t]==5 for(l,t)in C):r=C
   else:m=C
  if r is t or m is t:return[l[:]for l in n]
  a=min(l for(l,t)in r);u=min(l for(t,l)in r);c=max(l for(l,t)in r);u=max(l for(t,l)in r);a=a+(c-a)//2;r=u+(u-u)//2;c=min(l for(l,t)in m);z=min(l for(t,l)in m);b=[l[:]for l in n]

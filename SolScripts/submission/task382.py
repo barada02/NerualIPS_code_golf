@@ -6,7 +6,7 @@ def p(r,p=1):
   f,i=o(r),o(r[0])
   if p:
    for t in d(f):
-    if r[t][0]==8and r[0].count(2)+r[-1].count(2)>0:
+    if r[t][0]==8 and r[0].count(2)+r[-1].count(2)>0:
      p=0
      for e in d(i):
       if r[0][e]==2:p+=1

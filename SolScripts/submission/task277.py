@@ -2,7 +2,7 @@ def p(j):
  y,y=len(j),len(j[0]);m=[[0]*y for e in j];n=[]
  for e in range(y):
   for t in range(y):
-   if j[e][t]==8and not m[e][t]:
+   if j[e][t]==8 and not m[e][t]:
     v=[(e,t)];m[e][t]=1;h=[]
     while v:
      e,t=v.pop();h.append((e,t))

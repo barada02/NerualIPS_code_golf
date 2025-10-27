@@ -5,7 +5,7 @@ def p(x):
   x=list(map(list,zip(*x[::-1])))
   e,u=a(x),a(x[0])
   for z in r(e):
-   if 3in x[z]:
+   if 3 in x[z]:
     m=x[z].index(3)
     n=max(x[z][:m])
     if n>0:
