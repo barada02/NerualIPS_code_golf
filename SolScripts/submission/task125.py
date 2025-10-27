@@ -10,5 +10,5 @@ def p(r):
  for n in g(1,d-1):
   for p in g(1,d-1):
    c=[r[n+o][p+c]for(o,c)in o]
-   if r[n][p]==8and c.count(6)>0:r[n][p]=3
+   if r[n][p]==8 and c.count(6)>0:r[n][p]=3
  r=[n[1:-1]for n in r[1:-1]];return r

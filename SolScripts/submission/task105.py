@@ -9,8 +9,8 @@ def p(b,i=len,a=range):
     for t in a(n-2):
      m=[t for t in a(n)if z[e][t]>0]
      if m and i(m)>3:
-      if b[e][t]==1and b[e][t+2]==1:z[e][t+1]=2
-      if b[e][t]==1and b[e+1][t+1]==1:z[e][t+1]=2
+      if b[e][t]==1 and b[e][t+2]==1:z[e][t+1]=2
+      if b[e][t]==1 and b[e+1][t+1]==1:z[e][t+1]=2
       if min(m)<t+1<max(m)and b[e][t+1]==0:z[e][t+1]=2
    for e in a(g):
     if e==x or e==s:

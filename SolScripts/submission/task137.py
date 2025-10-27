@@ -1,7 +1,7 @@
 def p(s):
  b,b=len(s),len(s[0]);m=[[0]*b for n in range(b)];f={};[[f.setdefault(s[n][l],[]).append((n,l))for l in range(b)if s[n][l]]for n in range(b)]
  for(s,n)in f.items():
-  n.sort();i,r=n[len(n)//2];l=abs(n[1][0]-n[0][0])or abs(n[1][1]-n[0][1])if len(n)>1else 0
+  n.sort();i,r=n[len(n)//2];l=abs(n[1][0]-n[0][0])or abs(n[1][1]-n[0][1])if len(n)>1 else 0
   if l<=0:
    for l in range(len(n)):
     for r in range(l+1,len(n)):
